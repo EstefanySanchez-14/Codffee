@@ -1,0 +1,22 @@
+services:
+  backend:
+    depends_on:
+      - mysql
+      - mailpit
+    environment:
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      SPRING_MAIL_USERNAME: no-reply@codffee.local
+      SPRING_MAIL_PASSWORD: ""
+      SPRING_MAIL_SMTP_AUTH: "false"
+      SPRING_MAIL_STARTTLS_ENABLE: "false"
+      SPRING_MAIL_STARTTLS_REQUIRED: "false"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: codffee-mailpit
+    restart: always
+    ports:
+      - "8025:8025"
+    networks:
+      - codffee-network

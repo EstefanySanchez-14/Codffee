@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+target/
+output/
+tmp/
+.idea/
+.vscode/
+*.log
+*.class
+.DS_Store
+Thumbs.db
+
+# Capturas con datos de usuarios
+capturas_correo/
+capturas_reporte/
